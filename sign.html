@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autumn Bank | Sign Up</title>
+  <link rel="stylesheet" href="./sign.css" />
+</head>
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #0a0a0a;
+  color: #f1f1f1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.signup-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 40px 20px;
+}
+
+.signup-box {
+  background: #121212;
+  border-radius: 20px;
+  padding: 30px 15px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.logo {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #f5c518;
+  background: #1a1a1a;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.logoimg {
+  width: 50px;
+  /* height: 120px; */
+}
+
+h3 {
+  color: #e0e0e0;
+  font-weight: 500;
+  margin-bottom: 25px;
+}
+
+.input-group {
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  color: #b3b3b3;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid #2a2a2a;
+  background: #f5f5f5;
+  color: #000;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+}
+textarea{
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid #2a2a2a;
+  background: #f5f5f5;
+  color: #000;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+}
+input:focus,
+select:focus {
+  border-color: #f5c518;
+  box-shadow: 0 0 8px rgba(245, 197, 24, 0.4);
+}
+
+.signup-btn {
+  width: 100%;
+  background: #f5c518;
+  color: #000;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+.signup-btn:disabled{
+  cursor: not-allowed;
+}
+.signup-btn:hover {
+  background: #e0b914;
+}
+
+.message {
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+
+.switch {
+  margin-top: 20px;
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.switch a {
+  color: #f5c518;
+  text-decoration: none;
+}
+
+.switch a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .signup-box {
+    padding: 35px 25px;
+  }
+}
+</style>
+<body>
+  <div class="signup-container">
+    <div class="signup-box">
+      <h2 class="logo"><img src="./multimedia/main logo.png" alt="" class="logoimg"></h2>
+      <h3>Create Your Account</h3>
+
+      <form id="signupForm">
+        <div class="input-group">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Enter your email e.g. example@email.com" pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$" required />
+        </div>
+
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Create a password" required minlength="6"/>
+        </div>
+
+        <div class="input-group">
+          <label for="mobile">Mobile Number</label>
+          <input type="tel" id="mobile" placeholder="e.g. 08123456789" pattern="0[789][01]\d{8}"  required />
+        </div>
+
+        <div class="input-group">
+          <label for="age">Age</label>
+          <input type="number" id="age" min="16" placeholder="Enter your age" required />
+        </div>
+
+        <div class="input-group">
+          <label for="state">State</label>
+          <input type="text" id="state" placeholder="Enter your state of residence" required />
+        </div>
+
+        <div class="input-group">
+          <label for="address">Address</label>
+          <textarea id="address" placeholder="Enter your address" required></textarea>
+        </div>
+
+     
+
+        <button type="submit" class="signup-btn" id="signup-btn">Create Account</button>
+
+        <p class="message" id="formMessage"></p>
+
+        <p class="switch">
+          Already have an account? <a href="./san.html">Login</a>
+        </p>
+      </form>
+    </div>
+  </div>
+  <script>
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, sendEmailVerification } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js"
+import { getFirestore, doc, setDoc, collection, query, where, getDocs  } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js"
+
+const firebaseConfig = {
+    apiKey: "AIzaSyB2PJbAp2vbQ0aaNutEdbMR56SZ55gibpM",
+    authDomain: "foodwagon-b73c7.firebaseapp.com",
+    projectId: "foodwagon-b73c7",
+    storageBucket: "foodwagon-b73c7.firebasestorage.app",
+    messagingSenderId: "174740327269",
+    appId: "1:174740327269:web:bb12e6af8671f3e9aaaf8c"
+  };
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app)
+const DB = getFirestore(app)
+const userColRef = collection(DB, "users")
+
+const nameInp = document.getElementById("fullname")
+const emailInp = document.getElementById("email")
+const passwordInp = document.getElementById("password")
+const numberInp = document.getElementById("mobile")
+const ageInp = document.getElementById("age")
+const stateInp = document.getElementById("state")
+const addressInp = document.getElementById("address")
+const pinInp = document.getElementById("pin")
+const signupForm = document.getElementById("signupForm")
+const signupBtn = document.getElementById("signup-btn")
+const errorMessage = document.getElementById("formMessage")
+
+numberInp.addEventListener("input", () => {
+  numberInp.setCustomValidity("");
+  numberInp.checkValidity();
+});
+numberInp.addEventListener("invalid", (e) => {
+  if (numberInp.value === "") {
+    numberInp.setCustomValidity("Please enter your phone number.");
+  } else {
+    numberInp.setCustomValidity("Enter a valid Nigerian number e.g. 08012345678.");
+  }
+});
+
+
+emailInp.addEventListener("input", () => {
+  emailInp.setCustomValidity("");
+});
+emailInp.addEventListener("invalid", (e) => {
+
+  if (emailInp.value.trim() === "") {
+    emailInp.setCustomValidity("Please enter your email address.");
+  } else {
+    emailInp.setCustomValidity("Enter a valid email, e.g. example@email.com.");
+  }
+});
+
+
+signupForm.addEventListener("submit", async (e) => {
+    e.preventDefault()
+    console.log("signing up");
+
+    const userData = {
+    name: nameInp.value.trim(),
+    email: emailInp.value.trim(),
+    password: passwordInp.value.trim(),
+    number: numberInp.value.trim(),
+    age: ageInp.value.trim(),
+    state: stateInp.value.trim(),
+    address: addressInp.value.trim(),
+    pin: pinInp.value.trim(),
+
+}
+const q = query(userColRef, where("number", "==", userData.number));
+const querySnapshot = await getDocs(q);
+if (!querySnapshot.empty) {
+    errorMessage.textContent = "🚫 This phone number is already registered!"
+    return; 
+}
+const accountNumber = numberInp.value.startsWith("0") ? numberInp.value.slice(1) : numberInp.value;
+signupBtn.disabled = true
+signupBtn.textContent = "Processing"
+try {
+        const userCredentials = await createUserWithEmailAndPassword (auth, userData.email, userData.password)
+         
+        console.log(userCredentials.user);
+        sendEmailVerification(userCredentials.user)
+        const newUserDocRef = doc(userColRef, userCredentials.user.uid)
+        await setDoc(newUserDocRef, { email: userData.email, name: userData.name, number: userData.number, age: userData.age, state: userData.state, address: userData.address, accountNumber,pin: userData.pin, balance: 0.00, role: "user",createdAt: new Date().toISOString()})
+
+        signupBtn.disabled = false
+        signupBtn.textContent = "Create Account"
+        signupForm.reset()
+
+        alert(`✅ Account created successfully!\nYour Account Number: ${accountNumber}`);
+        window.location.href = "./direct.html"
+        
+    } catch (error) {
+        const errorCode = error.code
+        if (errorCode == "auth/email-already-in-use") {
+                errorMessage.textContent = "🚫 Email already exists"
+            } else if (errorCode == "auth/missing-password") {
+                errorMessage.textContent = "🚫 Password is required"
+            } else if (errorCode == "auth/invalid-email") {
+                errorMessage.textContent = "🚫 Please enter a valid email"
+            } else {
+                errorMessage.textContent = "🚫 Something went wrong"
+        }
+    } 
+})
+
+  </script>
+
+</body>
+</html>

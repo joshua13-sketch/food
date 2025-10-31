@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #0a0a0a;
+  color: #f1f1f1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 40px 20px;
+}
+
+.login-box {
+  background: #121212;
+  border-radius: 20px;
+  padding: 30px 15px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.logo {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #f5c518; /* Yellow logo */
+  background: #1a1a1a;
+  /* padding: 15px 0; */
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+.logoimg{
+  width: 250px;
+  height: 120px;
+}
+h3 {
+  color: #e0e0e0;
+  font-weight: 500;
+  margin-bottom: 25px;
+}
+
+.input-group {
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  color: #b3b3b3;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid #2a2a2a;
+  background: #f5f5f5;
+  color: #000;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus {
+  border-color: #f5c518;
+  box-shadow: 0 0 8px rgba(245, 197, 24, 0.4);
+}
+
+.login-btn {
+  width: 100%;
+  background: #f5c518;
+  color: #000;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background: #e0b914;
+}
+
+.message {
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+
+.switch {
+  margin-top: 20px;
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.switch a {
+  color: #f5c518;
+  text-decoration: none;
+}
+
+.switch a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .login-box {
+    padding: 35px 25px;
+  }
+}
+</style>
+<body>
+   
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autumn Bank | Login</title>
+  <link rel="stylesheet" href="./log.css" />
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-box">
+      <h2 class="logo"><img src="../Multimedia/logo-removebg-preview.png" alt="" class="logoimg"></h2>
+      <h3>Welcome Back</h3>
+
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Enter your email" required />
+        </div>
+
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required />
+        </div>
+
+        <button type="submit" class="login-btn" id="login-btn">Login</button>
+
+        <p class="message" id="formMessage"></p>
+
+        <p class="switch">
+          Don’t have an account? <a href="..//SignUp/signup.html">Sign Up</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+ <script>
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword,} from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js"
+
+const firebaseConfig = {
+    apiKey: "AIzaSyB2PJbAp2vbQ0aaNutEdbMR56SZ55gibpM",
+    authDomain: "foodwagon-b73c7.firebaseapp.com",
+    projectId: "foodwagon-b73c7",
+    storageBucket: "foodwagon-b73c7.firebasestorage.app",
+    messagingSenderId: "174740327269",
+    appId: "1:174740327269:web:bb12e6af8671f3e9aaaf8c"
+  };
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app)
+
+const emailInp = document.getElementById("email")
+const passwordInp = document.getElementById("password")
+const loginBtn = document.getElementById("login-btn")
+const errorMessage = document.getElementById("formMessage")
+
+loginBtn.addEventListener("click", async (e) => {
+    e.preventDefault()
+    console.log("Logging In");
+
+    try {
+        const userCredentials = await signInWithEmailAndPassword(auth, emailInp.value.trim(), passwordInp.value.trim())
+        window.location.href = "..//Main page/index.html"
+    } catch (error) {
+        console.log(error.code);
+        errorMessage.textContent = "🚫 Invalid Email or Password"
+    } 
+})
+
+ </script>
+</body>
+</html>
+ 
+</body>
+</html>
